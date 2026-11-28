@@ -184,12 +184,20 @@ def becda_rules_telemetry(limit: int = 20) -> dict:
 
 
 @mcp.tool()
+def becda_rules_templates(template_id: str | None = None) -> dict:
+    """List Becda's tested decision rule templates (12 categories, basic and advanced) and this tenant's own saved templates; pass template_id to get one with its full JDM table, required fields, example record and plain-language summary. Start from a template and adapt thresholds instead of writing rules from scratch. Safe with read-only keys."""
+    if template_id:
+        return _call("GET", "rule-templates?id=" + urllib.parse.quote(str(template_id), safe=":"))
+    return _call("GET", "rule-templates")
+
+
+@mcp.tool()
 def becda_rules_save_draft(
     pre_rules: dict | None = None,
     post_rules: dict | None = None,
     enabled: bool = True,
 ) -> dict:
-    """Save a validated JDM decision table as a DRAFT only (never publishes to live traffic). Requires a full write key; a person must review and publish it in the Becda Portal."""
+    """Save a validated JDM decision table as a DRAFT only (never publishes to live traffic). Requires a full write key; a person must review and publish it in the Becda Portal, where the draft is labelled as written by an agent."""
     return _call("POST", "rules/draft", {
         "pre_rules": pre_rules,
         "post_rules": post_rules,

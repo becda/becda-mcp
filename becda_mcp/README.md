@@ -40,10 +40,11 @@ Read-only tools (all work with a `becda_ro_...` read-only key):
 - `becda_rules_summary()`: reads the tenant's active company/policy decision rules (pre-rules and post-rules) together with plain-English summaries. Uses no quota.
 - `becda_rules_simulate(fields, text?, pre_rules?, post_rules?)`: dry-runs current or proposed rules against this tenant's real memory with zero quota cost and zero side effects.
 - `becda_rules_telemetry(limit?)`: reads ZDR-safe live decision rule hit counts and recent events (never contains invoice text, supplier names, or amounts). Uses no quota.
+- `becda_rules_templates(template_id?)`: lists Becda's tested rule templates (12 categories, a basic and an advanced one each) and the tenant's own templates saved in the Portal; with `template_id` it returns one template with its JDM table, required fields, example record and plain-language summary. Agents should start from a template and adapt thresholds instead of writing rules from scratch. Uses no quota.
 
 Draft-only staging tool (requires a full write key; returns `403 read_only_key` with `becda_ro_...`):
 
-- `becda_rules_save_draft(pre_rules?, post_rules?, enabled?)`: validates a JDM decision table (blocking arbitrary code nodes) and saves it as a **DRAFT only**. Live traffic is never changed automatically—a person reviews the plain-language summary and publishes it in the Becda Portal (**Karar Kuralları**).
+- `becda_rules_save_draft(pre_rules?, post_rules?, enabled?)`: validates a JDM decision table (blocking arbitrary code nodes) and saves it as a **DRAFT only**. Live traffic is never changed automatically—a person reviews the plain-language summary and publishes it in the Becda Portal (**Karar Kuralları**). Drafts saved through MCP are labelled "written by an agent" there, and publishing them asks for an extra confirmation.
 
 There are no learn, rollback, forget, close-code, or live rule-publish tools.
 
