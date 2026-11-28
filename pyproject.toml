@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "becda-mcp"
+version = "0.1.0"
+description = "Official MCP server for Becda decision memory & Decision Rules: AI reads, Becda learns how you decide."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.27,<2"]
+keywords = ["mcp", "becda", "accounting", "erp", "e-invoice", "decision-engine"]
+
+[project.urls]
+Homepage = "https://becda.com"
+Documentation = "https://becda.com/belgeler"
+Repository = "https://github.com/becda/becda-mcp"
+Security = "https://becda.com/guvenlik"
+
+[project.scripts]
+becda-mcp = "becda_mcp.sunucu:main"
+
+[tool.setuptools]
+packages = ["becda_mcp"]
+
+[tool.setuptools.package-data]
+becda_mcp = ["ornekler/*", "README.md"]

@@ -1,0 +1,9 @@
+{
+  "fields": {
+    "tedarikci_vkn": {"aliases": ["supplier_tax_id", "vkn", "vendor_vat"], "clean": ["strip", "digits"], "hash": true},
+    "birim": {"aliases": ["unit", "uom"], "clean": ["strip", "upper"]},
+    "kdv_orani": {"aliases": ["vat", "vat_rate", "tax_rate"], "clean": ["strip", "number"]}
+  },
+  "text_max_chars": 500,
+  "unknown_fields": "error"
+}

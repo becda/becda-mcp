@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "becda": {
+      "command": "python",
+      "args": ["-m", "becda_mcp"],
+      "env": {
+        "BECDA_API_KEY": "becda_ro_REPLACE_WITH_YOUR_READ_ONLY_KEY",
+        "BECDA_TENANT": "REPLACE_WITH_YOUR_TENANT_ID",
+        "BECDA_SCHEMA": "/path/to/becda-sema.json",
+        "BECDA_HASH_SALT": "REPLACE_WITH_YOUR_SHARED_SALT"
+      }
+    }
+  }
+}
